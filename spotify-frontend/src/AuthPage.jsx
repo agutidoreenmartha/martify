@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { request, BACKEND_DOWN } from "./api";
-import { APP_NAME } from "./config";
+import { APP_NAME } from "./Config";
 
 export default function AuthPage({ onLogin }) {
   const [mode, setMode] = useState("login"); // "login" or "signup"
