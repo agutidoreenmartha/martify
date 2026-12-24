@@ -1,0 +1,39 @@
+# ---------- Martify: files that must NOT go to GitHub ----------
+
+# Your private settings and secrets (the desktop settings in martify-files ARE shared)
+spotify-backend/src/main/resources/application.properties
+spotify-backend/src/main/resources/application-*.properties
+*.local
+data/jwt-secret.txt
+
+# Songs, pictures and databases (yours, and often not yours to share)
+uploads/
+data/
+**/public/music/
+*.mp3
+*.mpeg
+*.mpg
+*.m4a
+*.wav
+*.ogg
+*.aac
+*.flac
+*.mv.db
+*.trace.db
+
+# Things the build makes (anyone can rebuild them)
+Martify/
+Martify-for-sharing.zip
+node_modules/
+dist/
+dist-phone/
+target/
+spotify-backend/src/main/resources/static/
+
+# Editor and computer files
+.vscode/
+.idea/
+*.class
+*.log
+Thumbs.db
+desktop.ini

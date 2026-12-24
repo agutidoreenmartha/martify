@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martify</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Lets the browser offer "Install Martify" as a desktop app.
+      // Any problem here is ignored on purpose: Martify works fine without it.
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          try {
+            navigator.serviceWorker.register("%VITE_SW%").catch(function () {});
+          } catch (e) {
+            // ignore
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

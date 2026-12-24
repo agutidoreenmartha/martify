@@ -1,0 +1,1434 @@
+:root {
+  --bg: #121212;
+  --panel: #181818;
+  --card: #1e1e1e;
+  --hover: #2a2a2a;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --accent: #1db954;
+  --border: #282828;
+  --danger: #ff6b6b;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --hover: #ececec;
+  --text: #111111;
+  --muted: #5f5f5f;
+  --accent: #169c46;
+  --border: #dddddd;
+  --danger: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1 {
+  margin: 0 0 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.notice {
+  color: var(--accent);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* ----- login page ----- */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card h1,
+.auth-card h2 {
+  margin: 0;
+}
+
+.auth-card h2 {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.auth-card input,
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"],
+.card select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+}
+
+.primary {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 24px;
+  background: var(--accent);
+  color: #000000;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ----- layout ----- */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 84px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--hover);
+}
+
+.nav-btn.active {
+  color: var(--accent);
+}
+
+.side-heading {
+  margin: 20px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.new-playlist {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.new-playlist input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+}
+
+.new-playlist button {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #000000;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.playlist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.playlist {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+}
+
+.playlist:hover,
+.playlist.active {
+  background: var(--hover);
+}
+
+.playlist.active .playlist-name {
+  color: var(--accent);
+}
+
+.playlist-name {
+  flex: 1;
+  text-align: left;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.icon-btn:hover {
+  color: var(--danger);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 760px;
+  padding: 24px 24px 120px;
+}
+
+.search {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 24px;
+  background: var(--hover);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+/* ----- songs ----- */
+
+.song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.song {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.song:hover {
+  background: var(--hover);
+}
+
+.song.active .song-title {
+  color: var(--accent);
+}
+
+.song-title {
+  font-weight: 600;
+}
+
+.song-artist,
+.song-duration {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.song-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heart {
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.heart.liked {
+  color: var(--accent);
+}
+
+.add-select {
+  width: 52px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--hover);
+  cursor: pointer;
+}
+
+/* ----- settings ----- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.card label {
+  display: block;
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.card .primary {
+  margin-top: 16px;
+}
+
+.msg {
+  margin: 10px 0 0;
+  color: var(--accent);
+}
+
+.card.danger {
+  border-color: var(--danger);
+}
+
+.danger-btn {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 24px;
+  background: var(--danger);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ----- player bar ----- */
+
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-center {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.controls .play {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 18px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress input {
+  flex: 1;
+}
+
+.player-volume {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.player-volume input {
+  width: 100px;
+}
+
+/* ----- upload page ----- */
+
+.card input[type="file"] {
+  width: 100%;
+  padding: 8px 0;
+}
+
+/* ----- menu icons ----- */
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== Your Library, playlist page and song rows ===== */
+
+:root {
+  --tint-lightness: 28%;
+}
+
+:root[data-theme="light"] {
+  --tint-lightness: 72%;
+}
+
+/* ----- Your Library (sidebar) ----- */
+
+.library-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+}
+
+.library-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.library-filter {
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+}
+
+.library-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lib-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lib-item:hover,
+.lib-item.active {
+  background: var(--hover);
+}
+
+.lib-text {
+  min-width: 0;
+}
+
+.lib-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-item.active .lib-name {
+  color: var(--accent);
+}
+
+.lib-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.new-playlist button {
+  padding: 0 12px;
+}
+
+/* ----- cover squares ----- */
+
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.cover.small {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.cover.big {
+  width: 180px;
+  height: 180px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ----- playlist page header ----- */
+
+.list-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 24px;
+  margin: -24px -24px 0;
+  background: linear-gradient(
+    180deg,
+    hsl(var(--hue) 45% var(--tint-lightness)) 0%,
+    transparent 100%
+  );
+}
+
+.list-kind {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.list-title {
+  margin: 4px 0 12px;
+  font-size: 48px;
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.list-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.big-play {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.big-play:hover {
+  transform: scale(1.05);
+}
+
+.big-play:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+/* ----- song rows with a number column ----- */
+
+.song {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.song-num {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.song.active .song-num {
+  color: var(--accent);
+}
+
+.heart {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* ===== edit and delete song ===== */
+
+/* the pencil and bin appear when you hover a row */
+.owner-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.song:hover .owner-actions,
+.owner-actions:focus-within {
+  opacity: 1;
+}
+
+/* on touch screens there is no hover, so always show them */
+@media (hover: none) {
+  .owner-actions {
+    opacity: 1;
+  }
+}
+
+/* ----- edit pop-up ----- */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+}
+
+.dialog-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* ===== shuffle, repeat, sleep timer, sort ===== */
+
+/* ----- player buttons ----- */
+
+.controls {
+  gap: 14px;
+}
+
+.controls .ctrl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  color: var(--muted);
+}
+
+.controls .ctrl:hover {
+  color: var(--text);
+}
+
+.controls .ctrl.on,
+.player-volume .ctrl.on {
+  color: var(--accent);
+}
+
+.controls .play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.repeat-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ----- sleep timer ----- */
+
+.player-volume {
+  gap: 12px;
+}
+
+.player-volume .ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sleep-wrap {
+  position: relative;
+}
+
+.sleep-left {
+  font-size: 12px;
+}
+
+.sleep-menu {
+  position: absolute;
+  right: 0;
+  bottom: 40px;
+  z-index: 20;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.sleep-title {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sleep-menu button {
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.sleep-menu button:hover {
+  background: var(--hover);
+}
+
+/* ----- sort menu ----- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar .search {
+  flex: 1;
+  width: auto;
+  margin-bottom: 0;
+}
+
+.sort-select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+  cursor: pointer;
+}
+
+.sort-wrap {
+  margin-left: auto;
+}
+
+/* ----- keyboard shortcuts list in Settings ----- */
+
+.shortcuts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 8px;
+  margin-right: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--hover);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ===== lyrics ===== */
+
+.card textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+  resize: vertical;
+  font: inherit;
+}
+
+/* the edit pop-up can get tall with the lyrics box */
+.dialog {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.lyrics-head {
+  margin-bottom: 24px;
+}
+
+.lyrics-head h1 {
+  margin-bottom: 4px;
+}
+
+.lyrics-body {
+  padding-bottom: 80px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lyric-line {
+  padding: 6px 0;
+  color: var(--muted);
+  transform-origin: left center;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.lyric-line:not(.plain) {
+  cursor: pointer;
+}
+
+.lyric-line.past {
+  opacity: 0.6;
+}
+
+.lyric-line.active {
+  color: var(--accent);
+  transform: scale(1.04);
+}
+
+.lyric-line.plain {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.lyric-gap {
+  height: 18px;
+}
+
+/* ===== play queue and the ... menu ===== */
+
+.more-btn {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.more-btn:hover {
+  color: var(--text);
+}
+
+.row-menu-wrap {
+  position: relative;
+}
+
+.row-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 30;
+  min-width: 200px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.row-menu button {
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.row-menu button:hover {
+  background: var(--hover);
+}
+
+.row-menu-title {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.queue-count {
+  font-size: 12px;
+}
+
+.queue-heading {
+  margin: 24px 0 8px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.queue-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.queue-note {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+/* ===== cover art ===== */
+
+.cover {
+  overflow: hidden;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover.medium {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+}
+
+.cover.large {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+}
+
+/* a collage of four covers */
+.cover.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+/* song rows: cover, then title and artist */
+.song-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* the song in the player bar */
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-text {
+  min-width: 0;
+}
+
+.player-text .song-title,
+.player-text .song-artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* click the big playlist cover to change it */
+.cover-edit {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.cover-edit::after {
+  content: "Change cover";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cover-edit:hover::after {
+  opacity: 1;
+}
+
+/* cover in the lyrics page header */
+.lyrics-head-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+/* cover choosing in the upload page and the edit pop-up */
+.cover-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cover-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cover-preview {
+  width: 120px;
+  height: 120px;
+  margin-top: 8px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cover-row .cover-preview {
+  margin-top: 0;
+}
+
+/* ===== phones and small screens ===== */
+
+/* these four only appear on small screens */
+.topbar,
+.drawer-backdrop,
+.mini-progress,
+.player-close,
+.player-expand {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    display: block;
+  }
+
+  /* ----- top bar ----- */
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 52px;
+    padding: 0 8px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .topbar .icon-btn {
+    padding: 8px;
+    color: var(--text);
+  }
+
+  /* ----- the sidebar becomes a menu that slides in from the left ----- */
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 85vw;
+    height: 100dvh;
+    z-index: 70;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+    padding-bottom: 24px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* ----- pages ----- */
+
+  .main {
+    max-width: none;
+    padding: 16px 16px 120px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-header {
+    margin: -16px -16px 0;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .cover.big {
+    width: 120px;
+    height: 120px;
+  }
+
+  .list-title {
+    font-size: 28px;
+  }
+
+  .lyrics-head-row {
+    flex-wrap: wrap;
+  }
+
+  .lyrics-body {
+    font-size: 20px;
+  }
+
+  /* ----- song rows ----- */
+
+  .song {
+    grid-template-columns: 1fr auto;
+    padding: 10px 4px;
+  }
+
+  .song-num {
+    display: none;
+  }
+
+  .song-info > div {
+    min-width: 0;
+  }
+
+  .song-title,
+  .song-artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .song-actions {
+    gap: 4px;
+  }
+
+  .icon-btn,
+  .more-btn,
+  .heart {
+    padding: 8px;
+  }
+
+  /* ----- the player: a small bar, which opens into a full-screen player ----- */
+
+  .player {
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom);
+    gap: 12px;
+  }
+
+  .player-info {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .player-info .cover.medium {
+    width: 44px;
+    height: 44px;
+  }
+
+  .player-center {
+    flex: 0 0 auto;
+  }
+
+  .player-center .progress,
+  .player-volume {
+    display: none;
+  }
+
+  /* in the small bar keep previous, play and next (shuffle and repeat are in the full player) */
+  .controls {
+    gap: 6px;
+  }
+
+  .controls > button:nth-child(1),
+  .controls > button:nth-child(5) {
+    display: none;
+  }
+
+  /* the little arrow that shows the bar opens into the full player */
+  .player-expand {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+  }
+
+  .player.expanded .player-expand {
+    display: none;
+  }
+
+  .mini-progress {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .mini-progress > div {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  /* the full-screen player */
+  .player.expanded {
+    top: 0;
+    height: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    background: var(--bg);
+    z-index: 60;
+  }
+
+  .player.expanded .mini-progress {
+    display: none;
+  }
+
+  .player.expanded .player-close {
+    display: flex;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 8px;
+    border: none;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .player.expanded .player-info {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .player.expanded .player-info .cover {
+    width: min(72vw, 320px);
+    height: min(72vw, 320px);
+  }
+
+  .player.expanded .player-center {
+    width: 100%;
+  }
+
+  .player.expanded .player-center .progress {
+    display: flex;
+  }
+
+  .player.expanded .controls {
+    gap: 22px;
+  }
+
+  .player.expanded .controls > button {
+    display: flex;
+  }
+
+  .player.expanded .controls .play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .player.expanded .player-volume {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* ===== upload several songs at once ===== */
+
+.upload-list {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.upload-list li {
+  padding: 2px 0;
+}

@@ -1,0 +1,14 @@
+# Settings for DEVELOPING Martify with PostgreSQL.
+# Copy this file to src/main/resources/application.properties and fill in your own values.
+# (The real application.properties is not shared, because it holds your password.)
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/spotify_clone
+spring.datasource.username=postgres
+spring.datasource.password=your_password_here
+spring.jpa.hibernate.ddl-auto=update
+
+# Any random text of 32 or more characters, kept private
+app.jwt.secret=put-a-long-random-text-here-at-least-32-characters
+
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
