@@ -3,8 +3,8 @@ import { request, BACKEND_DOWN, fileUrl, LOCAL } from "./api";
 import { requestPersistentStorage } from "./localApi";
 import AuthPage from "./AuthPage";
 import Settings from "./Settings";
-import Upload from "./Upload";
-import { APP_NAME } from "./config";
+import Upload from "./upload";
+import { APP_NAME } from "./Config";
 import {
   HomeIcon,
   HeartIcon,
